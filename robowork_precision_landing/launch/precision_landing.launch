@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- Robot namespace used for all topic/service prefixes -->
+  <arg name="robot_namespace" default="minihawk_SIM" />
+
+  <!-- Takeoff altitude in metres -->
+  <arg name="takeoff_alt" default="10.0" />
+
+  <!-- Proportional gains for alignment control -->
+  <arg name="roll_gain"  default="100.0" />
+  <arg name="pitch_gain" default="100.0" />
+  <arg name="yaw_gain"   default="80.0"  />
+
+  <!-- Error thresholds to advance states -->
+  <arg name="center_thresh" default="0.08" />  <!-- metres, lateral -->
+  <arg name="yaw_thresh"    default="0.10" />  <!-- radians -->
+
+  <!-- How many consecutive frames tag must be visible before committing -->
+  <arg name="tag_acquire_frames" default="10" />
+
+  <!-- Altitude below which QLAND is triggered (metres) -->
+  <arg name="land_alt_thresh" default="2.0" />
+
+  <node
+    pkg="robowork_precision_landing"
+    type="precision_landing_node.py"
+    name="precision_landing_node"
+    output="screen"
+  >
+    <param name="robot_namespace"    value="$(arg robot_namespace)"    />
+    <param name="takeoff_alt"        value="$(arg takeoff_alt)"        />
+    <param name="roll_gain"          value="$(arg roll_gain)"          />
+    <param name="pitch_gain"         value="$(arg pitch_gain)"         />
+    <param name="yaw_gain"           value="$(arg yaw_gain)"           />
+    <param name="center_thresh"      value="$(arg center_thresh)"      />
+    <param name="yaw_thresh"         value="$(arg yaw_thresh)"         />
+    <param name="tag_acquire_frames" value="$(arg tag_acquire_frames)" />
+    <param name="land_alt_thresh"    value="$(arg land_alt_thresh)"    />
+  </node>
+
+</launch>
