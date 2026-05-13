@@ -284,7 +284,6 @@ def control_loop(_event):
         else:
             yaw_cmd = 1500 + (math.sqrt(abs(yaw)) * 100)
 
-        # same relaxed centering logic as your original code
         centred = abs(x) < 0.5 and (abs(y) - 1) < 0.5 and abs(yaw) < 0.2
 
         if centred:
